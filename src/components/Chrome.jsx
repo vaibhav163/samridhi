@@ -4,7 +4,6 @@ import {
   SERVICES, AREAS, POPULAR,
 } from "../config.js";
 import { makeSubmitHandler, EnquiryStatus } from "../lib/enquiry.jsx";
-import CookieConsent from "./CookieConsent.jsx";
 
 // Topbar + nav (ids/classes identical to v2 so public/js/main.js works verbatim)
 export function Header() {
@@ -155,13 +154,6 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© 2026 Samridhi Gold Buyers. All rights reserved. | {ADDRESS_LINE}</span>
-          <button
-            type="button"
-            className="cookie-settings-link"
-            onClick={() => window.dispatchEvent(new CustomEvent("sgb-cookie-settings"))}
-          >
-            🍪 Cookie Settings
-          </button>
         </div>
       </footer>
       <div className="floating">
@@ -185,7 +177,6 @@ export default function Layout({ children, popup = false }) {
         {children}
       </main>
       <Footer />
-      <CookieConsent />
     </>
   );
 }
