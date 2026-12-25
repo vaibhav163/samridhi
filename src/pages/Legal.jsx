@@ -1,7 +1,8 @@
 import React from "react";
 import { DOMAIN, NAME, PHONE, PHONE_D, EMAIL, ADDRESS_LINE, SERVICES, AREAS } from "../config.js";
 import { Crumbs } from "../components/Blocks.jsx";
-import { BLOGS } from "../data/core.js";
+import { ALL_BLOGS as BLOGS } from "../data/core.js";
+import { NEW_AREAS } from "../data/newAreas.js";
 
 export function PrivacyPage() {
   return (
@@ -58,7 +59,7 @@ export function TermsPage() {
 
 export const SITEMAP_LINKS = [
   ["", "Home"], ["about", "About Us"], ["what-we-buy", "What We Buy"],
-  ["process", "How It Works"], ["gallery", "Gallery"], ["faq", "FAQs"],
+  ["process", "How It Works"], ["why-choose-us", "Why Choose Us"], ["our-locations", "Our Locations"], ["gallery", "Gallery"], ["faq", "FAQs"],
   ["blog", "Blog"], ["contact", "Contact Us"],
   ...SERVICES,
   ["gold-buyer-near-me", "Gold Buyer Near Me"],
@@ -74,7 +75,18 @@ export const SITEMAP_LINKS = [
   ["gold-valuation", "Gold & Jewellery Valuation"],
   ["safe-place-to-sell-gold", "Safe Place to Sell Gold"],
   ["where-to-sell-gold", "How & Where to Sell Gold"],
+  ["cash-for-gold", "Cash for Gold"],
+  ["gold-coin-buyer-in-greater-noida-west", "Gold Coin Buyer in Greater Noida West"],
+  ["silver-buyer-in-greater-noida-west", "Silver Buyer in Greater Noida West"],
+  ["diamond-buyer-in-greater-noida-west", "Diamond Buyer in Greater Noida West"],
+  ["sell-gold-near-me", "Sell Gold Near Me"],
+  ["sell-inherited-gold", "Sell Inherited Gold"],
+  ["best-gold-buyer-in-greater-noida-west", "Best Gold Buyer in Greater Noida West"],
+  ["old-gold-buyer-in-greater-noida-west", "Old Gold Buyer in Greater Noida West"],
+  ["cash-for-gold-in-greater-noida-west", "Cash for Gold in Greater Noida West"],
+  ["sell-gold-jewellery-in-greater-noida-west", "Sell Gold Jewellery in Greater Noida West"],
   ...AREAS.map(([u, n]) => [u, `Sell Gold in ${n}`]),
+  ...NEW_AREAS.map((a) => [a.slug, `Gold Buyer in ${a.name}`]),
   ...BLOGS.map((b) => [b.slug, b.h1]),
   ["privacy-policy", "Privacy Policy"],
   ["terms-and-conditions", "Terms & Conditions"],

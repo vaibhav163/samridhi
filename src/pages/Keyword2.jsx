@@ -2,6 +2,9 @@ import React from "react";
 import { PHONE_D } from "../config.js";
 import { GuidePage, ServicePage } from "../components/Layouts.jsx";
 import { CORE_FAQS } from "../data/core.js";
+import { PAGE_TREATMENT } from "../data/servicePages.jsx";
+import { ServiceSections } from "../components/BannerSections.jsx";
+const treated=(k)=>{const x=PAGE_TREATMENT[k];return x?{hero:x.hero,formOptions:x.formOptions,extraAfterHero:<ServiceSections config={x.sections}/>,hideLegacyBelow:true}:{};};
 
 const F = CORE_FAQS;
 
@@ -35,6 +38,7 @@ export function GoldPurityTestingPage() {
   );
   return (
     <GuidePage
+      {...treated("gold-purity-testing")}
       crumbItems={[["Home", ""], ["Gold Purity Testing", null]]}
       eyebrow="Free Purity Testing"
       h1="Gold Purity Testing in Noida & Greater Noida West — Free XRF Test"
@@ -205,6 +209,7 @@ export function GoldDealerPage() {
 export function GoldValuationPage() {
   return (
     <GuidePage
+      {...treated("gold-valuation")}
       crumbItems={[["Home", ""], ["Gold Valuation", null]]}
       eyebrow="Free Valuation"
       h1="Gold Valuation — Instant Jewellery Evaluation, Free"
@@ -260,6 +265,7 @@ export function GoldValuationPage() {
 export function SafePlacePage() {
   return (
     <GuidePage
+      {...treated("safe-place-to-sell-gold")}
       crumbItems={[["Home", ""], ["Safe Place to Sell Gold", null]]}
       eyebrow="Safety First"
       h1="Safe Place to Sell Gold Jewellery — In-Mall, Private, Documented"
@@ -315,6 +321,7 @@ export function SafePlacePage() {
 export function WhereToSellGoldPage() {
   return (
     <GuidePage
+      {...treated("where-to-sell-gold")}
       crumbItems={[["Home", ""], ["How & Where to Sell Gold", null]]}
       eyebrow="Complete Guide"
       h1="How to Sell Gold — and Where to Sell Gold for the Fairest Value"

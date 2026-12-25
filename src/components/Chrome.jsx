@@ -1,59 +1,288 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
-  PHONE, PHONE_D, WA, EMAIL, HOURS_D, MAPS_URL, ADDRESS_LINE,
-  SERVICES, AREAS, POPULAR,
+  PHONE, PHONE_D, PHONE2_D, WA, EMAIL, HOURS_D, MAPS_URL, ADDRESS_LINE,
+  SERVICES, AREAS, POPULAR, IMG,
 } from "../config.js";
+import { ALL_BLOGS as BLOGS } from "../data/core.js";
 import { makeSubmitHandler, EnquiryStatus } from "../lib/enquiry.jsx";
 
-// Topbar + nav (ids/classes identical to v2 so public/js/main.js works verbatim)
+// Topbar + header: thin maroon topbar, cream header, round gold BGB logo,
+// mega-menu dropdowns for Our Services / Our Locations (2026-12-25,
+// recreated from owner references — real coded panels, product photo crops
+// only), gold quote button. Hover opens with intent delay + invisible
+// bridge so the mouse path never crosses a gap; click toggles; Esc and
+// outside click close. Mobile uses accordion submenus with the same links.
+const SERVICE_MENU = [
+  {
+    title: "Gold", img: "/images/menu-gold.webp", alt: "Pair of engraved gold bangles",
+    links: [
+      ["Cash for Gold", "/cash-for-gold"],
+      ["Cash Against Gold", "/sell-gold"],
+      ["Sell Old Gold Jewellery", "/sell-old-gold"],
+      ["Sell Broken Gold Jewellery", "/sell-broken-gold"],
+      ["Sell Gold Coins & Bars", "/sell-coins"],
+      ["Sell Scrap Gold", "/scrap-gold-buyer"],
+      ["Release Pledged Gold", "/release-pledged-gold"],
+    ],
+  },
+  {
+    title: "Silver", img: "/images/menu-silver.webp", alt: "Engraved silver bowl with silver coins",
+    links: [
+      ["Cash for Silver", "/sell-silver"],
+      ["Sell Silver Jewellery", "/silver-buyer-in-greater-noida-west"],
+      ["Sell Silver Coins & Utensils", "/sell-coins"],
+    ],
+  },
+  {
+    title: "Diamond", img: "/images/menu-diamond.webp", alt: "Solitaire diamond ring",
+    links: [
+      ["Cash for Diamonds", "/sell-diamonds"],
+      ["Sell Diamond Jewellery", "/diamond-buyer-in-greater-noida-west"],
+      ["Diamond Valuation", "/diamond-buyer-in-greater-noida-west"],
+    ],
+  },
+];
+
+const LOCATION_MENU = [
+  [
+    ["Greater Noida West", "/sell-gold-in-greater-noida-west"],
+    ["Gaur City", "/sell-gold-in-gaur-city"],
+    ["Gaur City 1", "/gold-buyer-in-gaur-city-1"],
+    ["Gaur City 2", "/gold-buyer-in-gaur-city-2"],
+    ["Noida Extension", "/sell-gold-in-noida-extension"],
+  ],
+  [
+    ["Crossing Republik", "/sell-gold-in-crossing-republik"],
+    ["Greater Noida", "/sell-gold-in-greater-noida"],
+    ["Pari Chowk", "/gold-buyer-in-pari-chowk-greater-noida"],
+    ["Noida", "/sell-gold-in-noida"],
+    ["Sector 62, Noida", "/gold-buyer-in-sector-62-noida"],
+  ],
+  [
+    ["Ghaziabad", "/sell-gold-in-ghaziabad"],
+    ["Indirapuram", "/gold-buyer-in-indirapuram-ghaziabad"],
+    ["Techzone 4", "/gold-buyer-in-techzone-4"],
+    ["Bisrakh", "/gold-buyer-in-bisrakh"],
+    ["All Areas", "/our-locations"],
+  ],
+];
+
+const ScaleMenuIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v18M6 21h12M12 6H5m7 0h7M5 6 2.5 12a3.5 3.5 0 0 0 5 0L5 6zm14 0L16.5 12a3.5 3.5 0 0 0 5 0L19 6z" /></svg>
+);
+const MicroscopeIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 3v6M8 3h4M10 9a5 5 0 0 0 5 5h1M6 21h13M9 21c0-3 1-5 3-6M14 14l3.5-3.5" /></svg>
+);
+const GoldBarsIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 8h6l1.5 4h-9L9 8zM4.5 15h6L12 19H3l1.5-4zM13.5 15h6L21 19h-9l1.5-4z" /></svg>
+);
+const PinMenuIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z" /><circle cx="12" cy="10" r="2.6" /></svg>
+);
+const NavArrowIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
+);
+
 export function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
+  const [mobileSub, setMobileSub] = useState(null);
+  const closeTimer = React.useRef(null);
+
+  const openNow = (name) => {
+    if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null; }
+    setOpenMenu(name);
+  };
+  const closeSoon = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setOpenMenu(null), 280);
+  };
+  const toggleMenu = (name) => {
+    if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null; }
+    setOpenMenu(openMenu === name ? null : name);
+  };
+
+  useEffect(() => {
+    if (!openMenu) return undefined;
+    const onKey = (e) => { if (e.key === "Escape") setOpenMenu(null); };
+    const onClick = (e) => {
+      if (!e.target.closest(".mega-item")) setOpenMenu(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onClick);
+    };
+  }, [openMenu]);
+
+  const megaItem = (name, label, panel) => (
+    <li
+      className={"mega-item" + (openMenu === name ? " open" : "")}
+      onMouseEnter={() => openNow(name)}
+      onMouseLeave={closeSoon}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) closeSoon(); }}
+    >
+      <button
+        type="button"
+        className="mega-trigger"
+        aria-expanded={openMenu === name}
+        aria-haspopup="true"
+        onClick={() => toggleMenu(name)}
+      >
+        {label}
+        <span className="mega-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div className="mega-bridge" aria-hidden={openMenu !== name}>
+        <div className="mega-panel" role="menu" aria-label={label}>
+          {panel}
+        </div>
+      </div>
+    </li>
+  );
+
+  const servicesPanel = (
+    <div className="mega-services">
+      {SERVICE_MENU.map((col) => (
+        <div key={col.title} className={"mega-col mega-col-" + col.title.toLowerCase()}>
+          <div className="mega-col-head">
+            <img src={col.img} alt={col.alt} width="242" height="154" loading="lazy" />
+            <div>
+              <span className="mega-col-title">{col.title}</span>
+              <span className="mega-col-rule" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div className="mega-links">
+            {col.links.map(([label, href]) => (
+              <a key={label} href={href} role="menuitem">
+                <span>{label}</span>
+                <span className="mega-link-arrow" aria-hidden="true"><NavArrowIcon /></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div className="mega-testing">
+        <div className="mega-testing-head">
+          <span className="mega-testing-icon"><ScaleMenuIcon /></span>
+          <span className="mega-testing-title">Testing &amp; Valuation</span>
+          <span className="mega-testing-rule" aria-hidden="true"></span>
+        </div>
+        <div className="mega-testing-links">
+          <a href="/gold-purity-testing" role="menuitem">
+            <span className="mega-testing-link-icon"><MicroscopeIcon /></span>
+            Gold Purity Testing
+          </a>
+          <a href="/gold-valuation" role="menuitem">
+            <span className="mega-testing-link-icon"><GoldBarsIcon /></span>
+            Gold Valuation
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+
+  const locationsPanel = (
+    <div className="mega-locations">
+      <aside className="mega-store">
+        <p className="mega-store-eyebrow"><span className="mega-store-pin"><PinMenuIcon /></span> Our Store</p>
+        <p className="mega-store-name">Gaur City Centre</p>
+        <p className="mega-store-addr">Shop GF-04, Gaur City Centre,<br />Gaur Chowk, Greater Noida West 201318</p>
+        <a className="mega-directions" href={MAPS_URL} target="_blank" rel="noreferrer" role="menuitem">
+          <span className="mega-directions-icon" aria-hidden="true">➤</span> Get Directions
+        </a>
+        <img className="mega-skyline" src="/images/store-front.webp" width="414" height="100" loading="lazy"
+          alt="" aria-hidden="true" />
+      </aside>
+      <div className="mega-areas">
+        <p className="mega-areas-title">Areas We Serve</p>
+        <span className="mega-col-rule mega-areas-rule" aria-hidden="true"></span>
+        <div className="mega-areas-cols">
+          {LOCATION_MENU.map((col, i) => (
+            <div key={i} className="mega-links mega-area-col">
+              {col.map(([label, href]) => (
+                <a key={label} href={href} role="menuitem">
+                  <span>{label}</span>
+                  <span className="mega-link-arrow" aria-hidden="true"><NavArrowIcon /></span>
+                </a>
+              ))}
+            </div>
+          ))}
+        </div>
+        <a className="mega-view-all" href="/our-locations" role="menuitem">
+          View All Areas <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  );
+
+  const mobileAccordion = (name, label, content) => (
+    <div className={"mm-acc" + (mobileSub === name ? " open" : "")}>
+      <button
+        type="button"
+        className="mm-acc-btn"
+        aria-expanded={mobileSub === name}
+        onClick={(e) => { e.stopPropagation(); setMobileSub(mobileSub === name ? null : name); }}
+      >
+        {label}
+        <span className="mega-chevron" aria-hidden="true">▾</span>
+      </button>
+      {mobileSub === name ? <div className="mm-acc-body">{content}</div> : null}
+    </div>
+  );
+
   return (
     <>
       <div className="topbar">
         <div className="topbar-inner">
-          <span>📅 7 Days Open</span>
-          <span>🕐 {HOURS_D}</span>
-          <span className="topbar-addr">📍 Gaur City Centre, Gaur Chowk</span>
-          <a href={`tel:${PHONE}`}>📞 {PHONE_D}</a>
+          <span className="topbar-addr">Gaur City Centre, Greater Noida West</span>
+          <span>Open All 7 Days · {HOURS_D}</span>
+          <a href={`tel:${PHONE}`}>{PHONE_D}</a>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </div>
       </div>
       <nav className="site-nav">
         <div className="nav-inner">
-          <a className="logo" href="/">Samridhi <span>Gold Buyers</span></a>
+          <a className="logo" href="/" aria-label="Samridhi Gold Buyers — home">
+            <img src="/images/logo.webp" alt="Samridhi Gold Buyers logo" width="48" height="48" />
+            <span className="logo-text">Samridhi Gold Buyers<small>Sona Do, Paisa Lo</small></span>
+          </a>
           <ul className="nav-links">
             <li><a href="/">Home</a></li>
             <li><a href="/about">About Us</a></li>
-            <li className="dropdown">
-              <a href="/what-we-buy">What We Buy ▾</a>
-              <div className="dropdown-menu">
-                <a href="/sell-gold">Cash for Gold</a>
-                <a href="/sell-silver">Cash for Silver</a>
-                <a href="/sell-diamonds">Cash for Diamonds</a>
-                <a href="/sell-coins">Cash for Coins &amp; Bars</a>
-                <a href="/release-pledged-gold">Release Pledged Gold</a>
-                <a href="/gold-rate-today">Gold Rate Today</a>
-                <a href="/gold-buyer-near-me">Gold Buyer Near Me</a>
-                <a href="/instant-cash-for-gold">Instant Cash for Gold</a>
-              </div>
-            </li>
-            <li><a href="/process">How It Works</a></li>
-            <li><a href="/faq">FAQs</a></li>
+            {megaItem("services", "Our Services", servicesPanel)}
+            {megaItem("locations", "Our Locations", locationsPanel)}
+            <li><a href="/why-choose-us">Why Choose Us</a></li>
             <li><a href="/blog">Blog</a></li>
             <li><a href="/contact">Contact Us</a></li>
           </ul>
-          <a className="nav-phone nav-phone-desktop" href={`tel:${PHONE}`}>📞 Call Now</a>
-          <button className="hamburger" aria-expanded="false" aria-label="Toggle menu">☰</button>
+          <a className="nav-phone nav-phone-desktop" href="/contact">Get a Free Quote</a>
+          <button className="hamburger" aria-expanded={menuOpen} aria-label="Toggle menu" onClick={() => setMenuOpen(!menuOpen)}>☰</button>
         </div>
-        <div className="mobile-menu">
+        <div className={"mobile-menu" + (menuOpen ? " open" : "")} onClick={() => setMenuOpen(false)}>
           <a href="/">Home</a>
           <a href="/about">About Us</a>
-          <a href="/what-we-buy">What We Buy</a>
-          <a href="/sell-gold">Cash for Gold</a>
-          <a href="/gold-buyer-near-me">Gold Buyer Near Me</a>
-          <a href="/instant-cash-for-gold">Instant Cash for Gold</a>
-          <a href="/release-pledged-gold">Release Pledged Gold</a>
-          <a href="/gold-rate-today">Gold Rate Today</a>
-          <a href="/process">How It Works</a>
+          {mobileAccordion("services", "Our Services", (
+            <>
+              {SERVICE_MENU.map((col) => (
+                <React.Fragment key={col.title}>
+                  <span className="mm-label">{col.title}</span>
+                  {col.links.map(([label, href]) => (<a key={label} href={href}>{label}</a>))}
+                </React.Fragment>
+              ))}
+              <span className="mm-label">Testing &amp; Valuation</span>
+              <a href="/gold-purity-testing">Gold Purity Testing</a>
+              <a href="/gold-valuation">Gold Valuation</a>
+            </>
+          ))}
+          {mobileAccordion("locations", "Our Locations", (
+            <>
+              <span className="mm-label">Areas We Serve</span>
+              {LOCATION_MENU.flat().map(([label, href]) => (<a key={label} href={href}>{label}</a>))}
+              <a href="/our-locations">View All Areas →</a>
+            </>
+          ))}
+          <a href="/why-choose-us">Why Choose Us</a>
           <a href="/gallery">Gallery</a>
           <a href="/faq">FAQs</a>
           <a href="/blog">Blog</a>
@@ -64,102 +293,174 @@ export function Header() {
   );
 }
 
-// Lead popup (homepage only in v2) — form ids identical to v2; submit wired in React
 export function LeadPopup() {
   const [status, setStatus] = useState(null);
+  const [open, setOpen] = useState(false);
+  // Popup behaviour wired INSIDE React (not the external /js/main.js), so it
+  // works identically in `npm run dev` and in the prerendered production
+  // build, on desktop and mobile: auto-opens once per browser session,
+  // 5 seconds after the homepage loads.
+  useEffect(() => {
+    let shown = false;
+    try { shown = !!sessionStorage.getItem("sgb_popup_shown"); } catch (e) {}
+    if (shown) return undefined;
+    const t = setTimeout(() => {
+      setOpen(true);
+      try { sessionStorage.setItem("sgb_popup_shown", "1"); } catch (e) {}
+    }, 5000);
+    return () => clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+  const close = () => setOpen(false);
   const onSubmit = makeSubmitHandler(
-    () => "Free Gold Valuation Request",
+    (form) => "Free Gold Valuation Request — wants to sell: " + ((form.item && form.item.value) || "Gold Jewellery"),
     setStatus,
-    () => setTimeout(() => {
-      const p = document.getElementById("lead-popup");
-      if (p) p.classList.remove("open");
-    }, 1500)
+    () => setTimeout(close, 1500)
   );
+  const scrollToForm = () => {
+    close();
+    setTimeout(() => {
+      const el = document.getElementById("enquire");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }, 60);
+  };
   return (
-    <div className="popup-overlay" id="lead-popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+    <div className={"popup-overlay" + (open ? " open" : "")} id="lead-popup" role="dialog" aria-modal="true" aria-labelledby="popup-title"
+      onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div className="popup-modal">
-        <button className="popup-close" aria-label="Close popup">×</button>
-        <div className="popup-head">
-          <div className="p-tag">Free &amp; No Obligation</div>
-          <h3 id="popup-title">Get Your Free Gold Valuation</h3>
-          <p>Find out what your gold is worth at today's live rate.</p>
+        <button className="popup-close" aria-label="Close popup" onClick={close}>×</button>
+        <div className="popup-media">
+          <img src={IMG.popup} alt="Gold jewellery and cash — sell your old gold, silver and diamonds at Samridhi Gold Buyers, Gaur City Centre, Greater Noida West" loading="lazy" />
         </div>
-        <div className="popup-body">
-          <form id="lead-popup-form" onSubmit={onSubmit}>
-            <input type="text" name="name" placeholder="Your Full Name" required />
-            <input type="tel" name="phone" placeholder="Mobile Number" required pattern="[0-9]{10}" maxLength="10" />
-            <button type="submit" className="btn-gold">Get Free Valuation</button>
-          </form>
-          <p className="popup-note" id="popup-status"><EnquiryStatus status={status} defaultText="We'll call you back — no spam, ever." /></p>
+        <div className="popup-panel">
+          <div className="popup-eyebrow">Samridhi Gold Buyers · Gaur City Centre</div>
+          <h3 id="popup-title">Sell Your Old Gold, Silver &amp; Diamonds</h3>
+          <p className="pop-sub">Free German Karat Meter purity testing, transparent valuation and instant payment at our Gaur City Centre store. No obligation to sell.</p>
+          <div className="popup-chips">
+            <span>🔬 Free XRF Testing</span>
+            <span>⚡ Instant Payment</span>
+            <span>📅 Open All 7 Days</span>
+          </div>
+          <div className="popup-actions">
+            <button type="button" className="btn-gold" onClick={scrollToForm}>Get Free Valuation</button>
+            <div className="popup-2btns">
+              <a className="btn-outline" href={`tel:${PHONE}`}>📞 Call Now</a>
+              <a className="btn-wa" href={WA} target="_blank" rel="noreferrer">💬 WhatsApp</a>
+            </div>
+          </div>
+          <div className="popup-body">
+            <div className="pop-form-title">Or Request a Callback</div>
+            <form id="lead-popup-form" onSubmit={onSubmit}>
+              <input type="text" name="name" placeholder="Your Full Name" required />
+              <input type="tel" name="phone" placeholder="Mobile Number" required pattern="[0-9]{10}" maxLength="10" />
+              <select name="item" defaultValue="Gold Jewellery" aria-label="What do you want to sell?">
+                <option>Gold Jewellery</option>
+                <option>Silver Items</option>
+                <option>Diamond Jewellery</option>
+                <option>Gold / Silver Coins</option>
+                <option>Other</option>
+              </select>
+              <button type="submit" className="btn-gold">Request a Callback</button>
+            </form>
+            <p className="popup-note" id="popup-status"><EnquiryStatus status={status} defaultText="We'll call you back — no spam, ever." /></p>
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-// CTA band + footer + floating buttons + sticky call bar (v2 footer())
 export function Footer() {
   return (
     <>
       <section className="cta-band" id="contact-cta">
-        <div className="eyebrow center">Get In Touch</div>
-        <h2 className="sec-title center" style={{ maxWidth: "640px" }}>Ready to Sell Your Gold?</h2>
-        <p style={{ fontSize: "16px", color: "var(--gray)", marginBottom: "28px", maxWidth: "520px", marginLeft: "auto", marginRight: "auto" }}>
-          Walk in to our Gaur City Centre store or call now. Free XRF valuation, no obligation, instant payment when you accept.
+        <h2 className="sec-title center" style={{ maxWidth: "640px" }}>Ready to Sell Your Old Gold?</h2>
+        <p className="cta-sub">
+          Walk in to our Gaur City Centre store or call now. Free German Karat Meter valuation, no obligation, convenient payment when you accept. Open all 7 days, {HOURS_D}.
         </p>
-        <div className="cta-phone">📞 {PHONE_D}</div>
-        <div className="cta-phone-label">Call or WhatsApp — open 7 days, {HOURS_D}</div>
         <div className="cta-btns">
-          <a className="btn-gold" href={`tel:${PHONE}`} style={{ fontSize: "16px", padding: "15px 40px" }}>Call Now</a>
-          <a className="btn-outline" href={WA} target="_blank" rel="noreferrer" style={{ fontSize: "16px", padding: "14px 40px" }}>💬 WhatsApp Us</a>
-          <a className="btn-outline" href={MAPS_URL} target="_blank" rel="noreferrer" style={{ fontSize: "16px", padding: "14px 40px" }}>📍 Get Directions</a>
+          <a className="btn-gold" href="/#enquire">Get Free Valuation</a>
+          <a className="btn-outline-light" href={`tel:${PHONE}`}>Call Now</a>
+          <a className="btn-outline-light" href={WA} target="_blank" rel="noreferrer">WhatsApp Us</a>
+          <a className="btn-outline-light" href={MAPS_URL} target="_blank" rel="noreferrer">Get Directions</a>
         </div>
       </section>
       <footer>
         <div className="footer-grid">
           <div>
-            <div className="footer-brand">Samridhi <span>Gold Buyers</span></div>
+            <div className="footer-logo-row">
+              <img src="/images/logo.webp" alt="Samridhi Gold Buyers logo" width="50" height="50" />
+              <div className="footer-brand">Samridhi Gold Buyers<small>Sona Do, Paisa Lo</small></div>
+            </div>
             <p className="footer-desc">
-              Gold, silver, diamond and coin buyers at Gaur City Centre, Greater Noida West. Transparent XRF purity testing, live market-rate valuation and instant payment — with zero damage to your jewellery.
-            </p>
-            <p className="footer-desc">
-              📍 {ADDRESS_LINE}<br />
-              📞 <a href={`tel:${PHONE}`}>{PHONE_D}</a><br />
-              ✉️ <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br />
-              🕐 Open 7 days: {HOURS_D}
+              Sona Do, Paisa Lo. We buy gold, silver, diamonds and coins with free German Karat Meter purity testing, transparent valuation and convenient payment at our Gaur City Centre store in Greater Noida West.
             </p>
           </div>
           <div className="f-col">
-            <h4>Our Services</h4>
-            {SERVICES.map(([u, n]) => (
-              <a key={u} href={"/" + u}>{n}</a>
-            ))}
+            <h4>Quick Links</h4>
+            <a href="/">Home</a>
+            <a href="/about">About Us</a>
             <a href="/what-we-buy">What We Buy</a>
             <a href="/process">How It Works</a>
-          </div>
-          <div className="f-col">
-            <h4>Areas We Serve</h4>
-            {AREAS.map(([u, n]) => (
-              <a key={u} href={"/" + u}>Sell Gold in {n}</a>
-            ))}
-          </div>
-          <div className="f-col">
-            <h4>Popular</h4>
-            {POPULAR.map(([u, n]) => (
-              <a key={u} href={"/" + u}>{n}</a>
-            ))}
+            <a href="/why-choose-us">Why Choose Us</a>
+            <a href="/gallery">Gallery</a>
+            <a href="/blog">Blog</a>
+            <a href="/faq">FAQs</a>
             <a href="/contact">Contact Us</a>
             <a href="/sitemap">Sitemap</a>
           </div>
+          <div className="f-col">
+            <h4>Our Services</h4>
+            <a href="/sell-gold">Cash Against Gold</a>
+            <a href="/cash-for-gold">Cash for Gold</a>
+            <a href="/sell-old-gold">Sell Old Gold</a>
+            <a href="/sell-broken-gold">Sell Broken Gold Jewellery</a>
+            <a href="/scrap-gold-buyer">Scrap Gold Buyer</a>
+            <a href="/gold-purity-testing">Gold Purity Testing</a>
+            <a href="/gold-valuation">Gold Valuation</a>
+            <a href="/gold-exchange">Gold Exchange Service</a>
+            <a href="/instant-cash-for-gold">Instant Cash for Gold</a>
+            <a href="/gold-buyer-near-me">Gold Buyer Near Me</a>
+            <a href="/sell-silver">Cash for Silver</a>
+            <a href="/sell-diamonds">Cash for Diamond</a>
+            <a href="/sell-coins">Sell Gold &amp; Silver Coins</a>
+            <a href="/release-pledged-gold">Release Pledged Gold</a>
+            <a href="/best-gold-buyer-in-greater-noida-west">Best Gold Buyer in Greater Noida West</a>
+            <a href="/gold-rate-today">Gold Rate Today</a>
+            <a href="/where-to-sell-gold">How &amp; Where to Sell Gold</a>
+          </div>
+          <div className="f-col">
+            <h4>Areas We Serve</h4>
+            {AREAS.slice(0, 10).map(([u, n]) => (<a key={u} href={"/" + u}>Gold Buyer in {n}</a>))}
+            <a href="/our-locations">All Areas &amp; Branch →</a>
+          </div>
+          <div className="f-col">
+            <h4>Latest Blogs</h4>
+            {[...BLOGS].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 4).map((b) => (
+              <a key={b.slug} href={"/" + b.slug}>{b.h1}</a>
+            ))}
+            <a href="/blog">All Articles →</a>
+          </div>
+          <div className="f-col">
+            <h4>Contact &amp; Hours</h4>
+            <p className="footer-desc">{ADDRESS_LINE}</p>
+            <p className="footer-desc">
+              <a href={`tel:${PHONE}`}>{PHONE_D}</a><br />
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br />
+              Open All 7 Days: {HOURS_D}<br />
+              Landmark: Gaur Chowk (Char Murti), next to Gaur City Mall
+            </p>
+          </div>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 Samridhi Gold Buyers. All rights reserved. | {ADDRESS_LINE}</span>
+          <span>© 2026 Samridhi Gold Buyers. All Rights Reserved. | {ADDRESS_LINE}</span>
         </div>
       </footer>
-      <div className="floating">
-        <a className="fab fab-wa" href={WA} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">💬</a>
-        <a className="fab fab-ph" href={`tel:${PHONE}`} aria-label="Call us">📞</a>
-      </div>
       <div className="sticky-call">
         <a href={`tel:${PHONE}`} className="sc-call">📞 Call {PHONE_D}</a>
         <a href={WA} target="_blank" rel="noreferrer" className="sc-wa">💬 WhatsApp</a>

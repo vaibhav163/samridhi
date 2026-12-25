@@ -1,3 +1,4 @@
+import { NEW_BLOGS } from "./newBlogs.js";
 import { HOURS_D, STREET, CITY } from "../config.js";
 
 // CORE_FAQS from v2 build.py — answers may contain inline HTML (rendered as-is).
@@ -119,3 +120,11 @@ export const BLOGS = [
     ],
   },
 ];
+
+const _months={January:"01",February:"02",March:"03",April:"04",May:"05",June:"06",July:"07",August:"08",September:"09",October:"10",November:"11",December:"12"};
+const _iso=(d)=>{const m=String(d).match(/(\d+)\s+(\w+)\s+(\d+)/);return m?`${m[3]}-${_months[m[2]]}-${m[1].padStart(2,"0")}`:d;};
+export const ALL_BLOGS=[...BLOGS,...NEW_BLOGS.map((b)=>({
+ slug:b.slug,img:b.img,cat:b.category,date:_iso(b.date),read:`${b.readMins} min read`,
+ title:`${b.title} | Samridhi Gold Buyers Blog`,h1:b.title,desc:b.desc,alt:b.imgAlt,faqs:b.faqs,
+ paras:[b.intro,...b.sections.flatMap((s)=>["## "+s.h,...s.paras,...(s.list?["<ul>"+s.list.map((x)=>`<li>${x}</li>`).join("")+"</ul>"]:[])])],
+}))];

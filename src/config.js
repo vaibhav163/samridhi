@@ -20,8 +20,21 @@ export const MAP_EMBED =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d85404.14669650557!2d77.22106880000001!3d28.576972799999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cefa6796a6831%3A0xc542a68808102fd2!2sSAMRIDHI%20GOLD%20BUYERS!5e1!3m2!1sen!2sin!4v1784198898282!5m2!1sen!2sin";
 export const GTM = "GTM-KH3G6GMJ";
 export const GVERIFY = "WPw-1NsPwcDYOGaOFjZn1_j3Md5vQn9sN_U_K0a9Pfc";
-export const LASTMOD = "2026-11-11";
+export const LASTMOD = "2026-12-25";
+export const TAGLINE = "Sona Do, Paisa Lo";
+export const PHONE2 = PHONE;
+export const PHONE2_D = PHONE_D;
 export const ADDRESS_LINE = `${STREET}, ${CITY}, ${REGION} ${PIN}, India`;
+
+export const IMG = {
+  hero: "/images/photo-gold.webp", popup: "/images/photo-gold2.webp",
+  about: "/images/gallery1.webp", gold: "/images/photo-gold2.webp",
+  silver: "/images/photo-silver.webp", diamond: "/images/photo-diamond.webp",
+  coins: "/images/photo-coins.webp", testing: "/images/feat-testing.webp",
+  staff: "/images/feat-staff.webp", transparent: "/images/feat-transparent.webp",
+  payment: "/images/feat-payment.webp", chart: "/images/gold-rate-chart.webp",
+  store: "/images/store-front.webp", logo: "/images/logo.webp",
+};
 
 // Clean-URL routes (no .html anywhere).
 export const AREAS = [
@@ -35,9 +48,9 @@ export const AREAS = [
 ];
 
 export const SERVICES = [
-  ["sell-gold", "Sell Gold / Cash for Gold"],
-  ["sell-silver", "Sell Silver"],
-  ["sell-diamonds", "Sell Diamonds"],
+  ["sell-gold", "Cash Against Gold"],
+  ["sell-silver", "Cash For Silver"],
+  ["sell-diamonds", "Cash For Diamond"],
   ["sell-coins", "Sell Gold & Silver Coins"],
   ["release-pledged-gold", "Release Pledged Gold"],
   ["gold-rate-today", "Gold Rate Today"],
@@ -45,11 +58,11 @@ export const SERVICES = [
 
 export const POPULAR = [
   ["gold-buyer-near-me", "Gold Buyer Near Me"],
-  ["cash-for-gold-gaur-city", "Cash for Gold — Gaur City"],
+  ["cash-for-gold", "Cash for Gold"],
   ["instant-cash-for-gold", "Instant Cash for Gold"],
   ["sell-old-gold", "Sell Old Gold"],
   ["gold-purity-testing", "Free Gold Purity Testing"],
-  ["gold-valuation", "Free Gold Valuation"],
+  ["best-gold-buyer-in-greater-noida-west", "Best Gold Buyer in Greater Noida West"],
   ["where-to-sell-gold", "How & Where to Sell Gold"],
   ["safe-place-to-sell-gold", "Safe Place to Sell Gold"],
 ];

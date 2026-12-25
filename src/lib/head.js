@@ -37,12 +37,12 @@ export function buildHead({ title, desc, path, ogtype = "website", schemas = [] 
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${DOMAIN}/images/og-image.jpg">
-<link rel="icon" href="/favicon.ico?v=20261221" sizes="any">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261221">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261221">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261221">
-<link rel="manifest" href="/site.webmanifest?v=20261221">
-<meta name="theme-color" content="#181208">
+<link rel="icon" href="/favicon.ico?v=20261225" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261225">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261225">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261225">
+<link rel="manifest" href="/site.webmanifest?v=20261225">
+<meta name="theme-color" content="#4a0e12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">

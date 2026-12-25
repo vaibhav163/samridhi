@@ -3,6 +3,9 @@ import { PHONE, PHONE_D, MAPS_URL, MAP_EMBED, HOURS_D, ADDRESS_LINE } from "../c
 import { GuidePage, ServicePage } from "../components/Layouts.jsx";
 import { Crumbs, FaqBlock, ProcessSteps } from "../components/Blocks.jsx";
 import { CORE_FAQS } from "../data/core.js";
+import { PAGE_TREATMENT } from "../data/servicePages.jsx";
+import { ServiceSections } from "../components/BannerSections.jsx";
+const treated=(k)=>{const x=PAGE_TREATMENT[k];return x?{hero:x.hero,formOptions:x.formOptions,extraAfterHero:<ServiceSections config={x.sections}/>,hideLegacyBelow:true}:{};};
 
 const F = CORE_FAQS;
 
@@ -190,6 +193,7 @@ export function GoldShopGaurCityCentrePage() {
 export function SellOldGoldPage() {
   return (
     <ServicePage
+      {...treated("sell-old-gold")}
       crumbItems={[["Home", ""], ["Sell Old Gold", null]]}
       crumbName="Sell Old Gold"
       faqPrefix="oldgold"
@@ -222,6 +226,7 @@ export function SellOldGoldPage() {
 export function SellBrokenGoldPage() {
   return (
     <ServicePage
+      {...treated("sell-broken-gold")}
       crumbItems={[["Home", ""], ["Sell Broken Gold", null]]}
       crumbName="Sell Broken Gold"
       faqPrefix="broken"
@@ -254,6 +259,7 @@ export function SellBrokenGoldPage() {
 export function ScrapGoldBuyerPage() {
   return (
     <ServicePage
+      {...treated("scrap-gold-buyer")}
       crumbItems={[["Home", ""], ["Scrap Gold Buyer", null]]}
       crumbName="Scrap Gold Buyer"
       faqPrefix="scrap"

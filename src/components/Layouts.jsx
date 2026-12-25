@@ -1,43 +1,147 @@
 import React from "react";
-import { PHONE, PHONE_D, WA, HOURS_D, MAPS_URL } from "../config.js";
+import { PHONE, PHONE_D, WA, HOURS_D, MAPS_URL, ADDRESS_LINE } from "../config.js";
 import {
-  Crumbs, FaqBlock, ProcessSteps, AreasSection, ServicesSection, ServiceHero,
-  EmptyState,
+  Crumbs, FaqBlock, ProcessSteps, AreasSection, ServicesSection, ServiceHero, EmptyState,
 } from "./Blocks.jsx";
 
-// ---------- v2 service_page() layout ----------
+// export function ServicePage({
+//   crumbItems, h1, intro, bullets, detailH2, paras, faqs, faqPrefix, extraAfterParas = null, formOptions, extraAfterHero = null,
+// }) {
+//   return (
+//     <>
+// <ServiceHero h1={h1} intro={intro} bullets={bullets} formOptions={formOptions} sellGold={faqPrefix === "sg"} />
+//       {extraAfterHero}
+//       <section className="sec">
+//         <div className="ctr">
+//           <Crumbs items={crumbItems} />
+//           <div className="content-page">
+//             <h2>{detailH2}</h2>
+//             {paras.map((p, i) => (<p key={i} dangerouslySetInnerHTML={{ __html: p }} />))}
+//             {extraAfterParas}
+//             <h2>What We Accept</h2>
+//             <ul className="sell-bullets">
+//               {bullets.map((b, i) => (<li key={i}><span className="dot"></span>{b}</li>))}
+//             </ul>
+//           </div>
+//         </div>
+//       </section>
+//       <section className="sec sec-gold-bg">
+//         <div className="ctr">
+//           <div className="eyebrow">How It Works</div>
+//           <h2 className="sec-title">How to Sell Your Gold in 3 Easy Steps</h2>
+//           <ProcessSteps />
+//         </div>
+//       </section>
+//       <section className="sec">
+//         <div className="ctr">
+//           <div className="eyebrow">FAQs</div>
+//           <h2 className="sec-title">Common Questions</h2>
+//           <FaqBlock faqs={faqs} prefix={faqPrefix || "svc"} />
+//         </div>
+//       </section>
+//       <AreasSection />
+//     </>
+//   );
+// }
+
 export function ServicePage({
-  crumbItems, crumbName, h1, intro, bullets, detailH2, paras, faqs, faqPrefix,
-  extraAfterParas = null, formOptions,
+  crumbItems,
+  h1,
+  intro,
+  bullets,
+  detailH2,
+  paras = [],
+  sections = [],
+  faqs,
+  faqPrefix,
+  extraAfterParas = null,
+  formOptions,
+  extraAfterHero = null,
+  hideLegacyBelow = false,
+  hero = null,
 }) {
   return (
     <>
-      <ServiceHero h1={h1} intro={intro} bullets={bullets} formOptions={formOptions} />
+      <ServiceHero
+        h1={h1}
+        intro={intro}
+        bullets={bullets}
+        formOptions={formOptions}
+        sellGold={faqPrefix === "sg" || faqPrefix === "cag"}
+        hero={hero}
+      />
+
+      {extraAfterHero}
+
       <section className="sec">
         <div className="ctr">
-          <Crumbs items={crumbItems} />
+          {hideLegacyBelow ? null : <Crumbs items={crumbItems} />}
+
           <div className="content-page">
-            <h2>{detailH2}</h2>
+
+            {/* Main Detail Section */}
+            {detailH2 ? <h2>{detailH2}</h2> : null}
+
             {paras.map((p, i) => (
-              <p key={i} dangerouslySetInnerHTML={{ __html: p }} />
+              <p
+                key={`main-${i}`}
+                dangerouslySetInnerHTML={{ __html: p }}
+              />
             ))}
+
+            {/* Additional Content Sections */}
+            {sections.map((s, i) => (
+              <React.Fragment key={`section-${i}`}>
+                <h2>{s.h2}</h2>
+
+                {(s.paras || []).map((p, j) => (
+                  <p
+                    key={j}
+                    dangerouslySetInnerHTML={{ __html: p }}
+                  />
+                ))}
+
+                {s.bullets ? (
+                  <ul>
+                    {s.bullets.map((b, j) => (
+                      <li
+                        key={j}
+                        dangerouslySetInnerHTML={{ __html: b }}
+                      />
+                    ))}
+                  </ul>
+                ) : null}
+
+                {s.table || null}
+              </React.Fragment>
+            ))}
+
             {extraAfterParas}
+
+            {hideLegacyBelow ? null : (<>
             <h2>What We Accept</h2>
             <ul className="sell-bullets">
               {bullets.map((b, i) => (
                 <li key={i}><span className="dot"></span>{b}</li>
               ))}
             </ul>
+            </>)}
+
           </div>
         </div>
       </section>
+
+      {hideLegacyBelow ? null : (
       <section className="sec sec-gold-bg">
         <div className="ctr">
           <div className="eyebrow">How It Works</div>
-          <h2 className="sec-title">From Testing to Payment in 10–15 Minutes</h2>
+          <h2 className="sec-title">How to Sell Your Gold in 3 Easy Steps</h2>
           <ProcessSteps />
         </div>
       </section>
+      )}
+
+      {faqs && faqs.length ? (
       <section className="sec">
         <div className="ctr">
           <div className="eyebrow">FAQs</div>
@@ -45,21 +149,28 @@ export function ServicePage({
           <FaqBlock faqs={faqs} prefix={faqPrefix || "svc"} />
         </div>
       </section>
+      ) : null}
+
       <AreasSection />
     </>
   );
 }
 
-// ---------- v2 area_page() layout ----------
-export function AreaPage({ area, intro, neighbourhoods, reach, extraPara, faqs, faqPrefix }) {
+
+// Area page — honest framing: ONE store in Gaur City Centre; this page is
+// for customers who travel from `area` to that store.
+export function AreaPage({ area, slug, intro, neighbourhoods, reach, extraPara, faqs, faqPrefix }) {
   return (
     <>
       <section className="sec">
         <div className="ctr">
-          <Crumbs items={[["Home", ""], [`Sell Gold in ${area}`, null]]} />
-          <div className="eyebrow">Gold Buyer Near {area}</div>
-          <h1 className="sec-title">Sell Gold in {area} — Cash for Gold, Silver &amp; Diamonds</h1>
+          <Crumbs items={[["Home", ""], [`Gold Buyer in ${area}`, null]]} />
+          <div className="eyebrow">Gold Buyer for {area} — Branch in Gaur City Centre</div>
+          <h1 className="sec-title">Gold Buyer in {area} — Sell Gold at Our Gaur City Centre Branch</h1>
           <p className="sec-desc">{intro}</p>
+          <p className="sec-desc" style={{ marginTop: "10px" }}>
+            <strong>Please note:</strong> Samridhi Gold Buyers has one store only — at {ADDRESS_LINE}. We do not have a store in {area}; customers from {area} travel to our Gaur City Centre store, and this page explains how to reach us and what happens at the counter.
+          </p>
           <div style={{ textAlign: "center", marginBottom: "8px" }}>
             <a className="btn-gold" href={`tel:${PHONE}`}>📞 Call {PHONE_D}</a>{" "}
             <a className="btn-outline" href={MAPS_URL} target="_blank" rel="noreferrer">📍 Get Directions</a>
@@ -68,27 +179,23 @@ export function AreaPage({ area, intro, neighbourhoods, reach, extraPara, faqs, 
       </section>
       <section className="sec sec-gold-bg">
         <div className="ctr">
-          <div className="eyebrow">Neighbourhoods We Serve</div>
+          <div className="eyebrow">Neighbourhoods</div>
           <h2 className="sec-title">Customers Visit Us From Across {area}</h2>
           {neighbourhoods && neighbourhoods.length ? (
-            <div className="chip-list">
-              {neighbourhoods.map((n) => (
-                <span className="chip" key={n}>{n}</span>
-              ))}
-            </div>
+            <div className="chip-list">{neighbourhoods.map((n) => (<span className="chip" key={n}>{n}</span>))}</div>
           ) : (
             <EmptyState icon="📍" title="Serving the whole area" text={`Customers from across ${area} visit our Gaur City Centre store — walk in any day.`} />
           )}
           <div className="content-page" style={{ marginTop: "26px" }}>
-            <h2>How to Reach Our Store</h2>
+            <h2>How to Reach Our Gaur City Centre Branch From {area}</h2>
             <p dangerouslySetInnerHTML={{ __html: reach }} />
             <p>{extraPara}</p>
-            <h2>Why Sellers From {area} Choose Samridhi</h2>
+            <h2>Why Sellers From {area} Choose Samridhi Gold Buyers</h2>
             <ul>
-              <li><strong>Transparent XRF testing</strong> — purity on screen, zero damage to jewellery.</li>
-              <li><strong>Live-rate valuation</strong> — weight and rate shown, calculation explained.</li>
-              <li><strong>Instant payment</strong> — cash, NEFT or RTGS in the same visit, with invoice.</li>
-              <li><strong>Safe in-mall location</strong> — inside Gaur City Centre at Gaur Chowk, open 7 days ({HOURS_D}).</li>
+              <li><strong>German Karat Meter testing</strong> — exact purity on screen, zero damage to jewellery.</li>
+              <li><strong>Transparent valuation</strong> — weight and the day's rate shown, calculation explained.</li>
+              <li><strong>Instant payment</strong> — cash, NEFT or RTGS in the same visit, with a receipt.</li>
+              <li><strong>Easy to reach</strong> — Gaur City Centre, at Gaur Chowk, next to Gaur City Mall, open 7 days ({HOURS_D}).</li>
             </ul>
           </div>
         </div>
@@ -96,14 +203,14 @@ export function AreaPage({ area, intro, neighbourhoods, reach, extraPara, faqs, 
       <section className="sec">
         <div className="ctr">
           <div className="eyebrow">How It Works</div>
-          <h2 className="sec-title">Sell in 4 Steps, 10–15 Minutes</h2>
+          <h2 className="sec-title">How to Sell Your Gold in 3 Easy Steps</h2>
           <ProcessSteps />
         </div>
       </section>
       <section className="sec sec-gold-bg">
         <div className="ctr">
           <div className="eyebrow">FAQs</div>
-          <h2 className="sec-title">Selling Gold in {area} — Questions</h2>
+          <h2 className="sec-title">Selling Gold From {area} — Questions</h2>
           <FaqBlock faqs={faqs} prefix={faqPrefix || "area"} />
         </div>
       </section>
@@ -112,15 +219,19 @@ export function AreaPage({ area, intro, neighbourhoods, reach, extraPara, faqs, 
   );
 }
 
-// ---------- Guide layout for keyword pages ----------
-// sections: [{ h2, paras: [html], bullets: [text] }]
-// related: [[href, title, blurb]]
 export function GuidePage({
   crumbItems, eyebrow, h1, intro, sections, faqs, faqPrefix, related,
-  showAreas = false, showServices = false, heroForm = false,
+  showAreas = false, showServices = false,
+  hero = null, extraAfterHero = null, hideLegacyBelow = false, formOptions,
 }) {
   return (
     <>
+      {hero ? (
+        <>
+          <ServiceHero h1={h1} intro={intro} bullets={[]} formOptions={formOptions} hero={hero} />
+          {extraAfterHero}
+        </>
+      ) : (
       <section className="sec">
         <div className="ctr">
           <Crumbs items={crumbItems} />
@@ -134,35 +245,30 @@ export function GuidePage({
           </div>
         </div>
       </section>
+      )}
       <section className="sec sec-gold-bg">
         <div className="ctr">
           <div className="content-page">
             {sections.map((s, i) => (
               <React.Fragment key={i}>
                 <h2>{s.h2}</h2>
-                {(s.paras || []).map((p, j) => (
-                  <p key={j} dangerouslySetInnerHTML={{ __html: p }} />
-                ))}
-                {s.bullets ? (
-                  <ul>
-                    {s.bullets.map((b, j) => (
-                      <li key={j} dangerouslySetInnerHTML={{ __html: b }} />
-                    ))}
-                  </ul>
-                ) : null}
+                {(s.paras || []).map((p, j) => (<p key={j} dangerouslySetInnerHTML={{ __html: p }} />))}
+                {s.bullets ? (<ul>{s.bullets.map((b, j) => (<li key={j} dangerouslySetInnerHTML={{ __html: b }} />))}</ul>) : null}
                 {s.table || null}
               </React.Fragment>
             ))}
           </div>
         </div>
       </section>
+      {hideLegacyBelow ? null : (
       <section className="sec">
         <div className="ctr">
           <div className="eyebrow">How It Works</div>
-          <h2 className="sec-title">Sell in 4 Steps, 10–15 Minutes</h2>
+          <h2 className="sec-title">How to Sell Your Gold in 3 Easy Steps</h2>
           <ProcessSteps />
         </div>
       </section>
+      )}
       {faqs ? (
         <section className="sec sec-gold-bg">
           <div className="ctr">
@@ -184,15 +290,10 @@ export function GuidePage({
               {related.map(([u, t, d]) => (
                 <div className="buy-card" key={u}>
                   <div className="buy-card-icon">➡️</div>
-                  <div>
-                    <h3>{t}</h3>
-                    <p>{d}</p>
-                    <a href={u}>View details →</a>
-                  </div>
+                  <div><h3>{t}</h3><p>{d}</p><a href={u}>View details →</a></div>
                 </div>
               ))}
-            </div>
-            )}
+            </div>)}
           </div>
         </section>
       ) : null}

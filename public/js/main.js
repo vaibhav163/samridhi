@@ -1,5 +1,5 @@
 // Samridhi Gold Buyers — shared site behaviour (v2, React build)
-// NOTE: Enquiry FORMS are wired inside React (src/lib/enquiry.js, using the
+// NOTE: Enquiry FORMS are wired inside React (src/lib/enquiry.jsx, using the
 // @emailjs/browser package) so they work in dev AND production. This file
 // only handles: click tracking, mobile menu, FAQ accordion, trust strip,
 // and the lead-popup show/close behaviour. Do NOT add form wiring here —
@@ -46,20 +46,5 @@ document.addEventListener('DOMContentLoaded', function () {
   var track2 = document.querySelector('.trust-track');
   if (track2 && !track2.dataset.doubled) { track2.innerHTML += track2.innerHTML; track2.dataset.doubled = 'true'; }
 
-  var popup = document.getElementById('lead-popup');
-  if (popup) {
-    var shown = false;
-    try { shown = !!sessionStorage.getItem('sgb_popup_shown'); } catch (e) {}
-    if (!shown) {
-      setTimeout(function () {
-        popup.classList.add('open');
-        try { sessionStorage.setItem('sgb_popup_shown', '1'); } catch (e) {}
-      }, 5000);
-    }
-    var close = function () { popup.classList.remove('open'); };
-    var cb = popup.querySelector('.popup-close');
-    if (cb) cb.addEventListener('click', close);
-    popup.addEventListener('click', function (e) { if (e.target === popup) close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  }
+  // Lead popup is wired inside React (Chrome.jsx LeadPopup) — dev + prod parity.
 });

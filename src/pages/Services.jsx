@@ -1,7 +1,10 @@
 import React from "react";
 import { PHONE, PHONE_D } from "../config.js";
-import { ServicePage } from "../components/Layouts.jsx";
-import { Crumbs, ServicesSection } from "../components/Blocks.jsx";
+import { ServicePage, GuidePage } from "../components/Layouts.jsx";
+import { PAGE_TREATMENT } from "../data/servicePages.jsx";
+import { ServiceSections, CashGoldSections } from "../components/BannerSections.jsx";
+const treated=(k)=>{const x=PAGE_TREATMENT[k];return x?{hero:x.hero,formOptions:x.formOptions,extraAfterHero:<ServiceSections config={x.sections}/>,hideLegacyBelow:true}:{};};
+import { Crumbs, ServicesSection, FaqBlock } from "../components/Blocks.jsx";
 import { CORE_FAQS } from "../data/core.js";
 
 const F = CORE_FAQS;
@@ -13,6 +16,7 @@ const base = (name) => ({
 export function SellGoldPage() {
   return (
     <ServicePage
+      hero={PAGE_TREATMENT["cash-for-gold"].hero} formOptions={PAGE_TREATMENT["cash-for-gold"].formOptions} extraAfterHero={<CashGoldSections />} hideLegacyBelow={true}
       {...base("Cash for Gold")}
       faqPrefix="gold"
       h1="Cash for Gold in Greater Noida West"
@@ -38,6 +42,7 @@ export function SellGoldPage() {
 export function SellSilverPage() {
   return (
     <ServicePage
+      {...treated("sell-silver")}
       {...base("Cash for Silver")}
       faqPrefix="silver"
       h1="Cash for Silver in Greater Noida West"
@@ -66,6 +71,7 @@ export function SellSilverPage() {
 export function SellDiamondsPage() {
   return (
     <ServicePage
+      {...treated("sell-diamonds")}
       {...base("Cash for Diamonds")}
       faqPrefix="diamond"
       h1="Cash for Diamonds in Greater Noida West"
@@ -94,6 +100,7 @@ export function SellDiamondsPage() {
 export function SellCoinsPage() {
   return (
     <ServicePage
+      {...treated("sell-coins")}
       {...base("Cash for Coins")}
       faqPrefix="coins"
       h1="Cash for Gold & Silver Coins and Bars in Greater Noida West"
@@ -122,6 +129,7 @@ export function SellCoinsPage() {
 export function ReleasePledgedGoldPage() {
   return (
     <ServicePage
+      {...treated("release-pledged-gold")}
       {...base("Release Pledged Gold")}
       faqPrefix="pledged"
       h1="Release Your Pledged Gold — and Keep the Difference"
@@ -185,6 +193,13 @@ export function GoldRatePage() {
             </ul>
             <p>Our answer to all three: test live on screen, weigh in front of you, calculate openly. Read <a href="/sell-gold">how selling gold works here</a> or see the <a href="/process">full 4-step process</a>.</p>
           </div>
+        </div>
+      </section>
+      <section className="sec">
+        <div className="ctr">
+          <div className="eyebrow">FAQs</div>
+          <h2 className="sec-title">Gold Rate Questions</h2>
+          <FaqBlock faqs={[F[3], F[4]]} prefix="rate" />
         </div>
       </section>
       <ServicesSection />

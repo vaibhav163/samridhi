@@ -1,11 +1,20 @@
 import React from "react";
 import { STREET, CITY, PIN, PHONE_D, HOURS_D } from "./config.js";
 import { faqLd, breadcrumbLd, serviceLd } from "./lib/schema.js";
-import { CORE_FAQS, HOME_FAQS, BLOGS } from "./data/core.js";
+import { CORE_FAQS, HOME_FAQS, ALL_BLOGS as BLOGS } from "./data/core.js";
 import HomePage from "./pages/Home.jsx";
 import {
-  AboutPage, WhatWeBuyPage, ProcessPage, GalleryPage, FaqPage, ContactPage,
+  AboutPage, WhatWeBuyPage, ProcessPage, GalleryPage, FaqPage,
 } from "./pages/Simple.jsx";
+import ContactPage from "./pages/ContactPage.jsx";
+import WhyChooseUsPage from "./pages/WhyChooseUsPage.jsx";
+import AreaTemplate from "./pages/AreaTemplate.jsx";
+import { NEW_AREAS } from "./data/newAreas.js";
+import {
+  CashForGoldPage, GoldCoinBuyerPage, SilverBuyerPage, DiamondBuyerPage,
+  SellGoldNearMePage, SellInheritedGoldPage, BestGoldBuyerPage, OldGoldBuyerPage,
+  CashForGoldGNWPage, SellGoldJewelleryGNWPage, LocationsPage,
+} from "./pages/NewPages.jsx";
 import {
   SellGoldPage, SellSilverPage, SellDiamondsPage, SellCoinsPage,
   ReleasePledgedGoldPage, GoldRatePage,
@@ -284,6 +293,63 @@ export const ROUTES = [
        ["How do I sell gold step by step?", "1) Gather the pieces and one photo ID (PAN if the value may exceed ₹2 lakh). 2) Get the purity XRF-tested free and note the karat and net weight. 3) Get the valuation at the day's live rate and check the calculation. 4) Compare one more buyer if you wish. 5) Accept, complete KYC, take instant payment and your invoice. The whole process at our store takes 10–15 minutes."],
        ["Can I sell gold without a bill or hallmark?", "Yes, at a genuine buyer. The bill is optional and the hallmark is only an indicator — the XRF test measures actual purity either way. ID, however, is mandatory."],
        ["Should I sell gold or take a gold loan instead?", "They solve different problems. A loan keeps ownership but adds interest and risk if gold prices or your income move against you; selling converts the asset to money permanently at today's rate. If the gold is already pledged and the loan has grown, see our pledged gold release page — releasing and selling often leaves you better off than losing the gold to the loan."]])], { priority: "0.8" }),
+
+
+  // ----- Additional page types added for Samridhi (2026-12-25) -----
+  R("/why-choose-us", "Why Choose Us | Samridhi Gold Buyers — Gaur City Centre, Greater Noida West",
+    "Why sellers choose Samridhi Gold Buyers: free German XRF Karatmeter testing, transparent live-rate valuation, instant payment and no obligation at Gaur City Centre.",
+    <WhyChooseUsPage />, [bc([["Home", ""], ["Why Choose Us", "why-choose-us"]]), faqLd([F[1], F[9], F[4], F[5]])]),
+
+  R("/our-locations", "Our Locations & Areas We Serve | Samridhi Gold Buyers, Gaur City Centre",
+    "One store at Gaur City Centre, Gaur Chowk, Greater Noida West — serving Gaur City, Noida Extension, Crossing Republik, Greater Noida, Noida and Ghaziabad. Directions, hours and area pages.",
+    <LocationsPage />, [bc([["Home", ""], ["Our Locations", "our-locations"]]), faqLd([F[8], F[9], F[5], F[0]])]),
+
+  R("/cash-for-gold", "Cash for Gold in Greater Noida West | Samridhi Gold Buyers, Gaur City Centre",
+    "Cash for gold in Greater Noida West with transparent XRF evaluation, live-rate valuation and instant payment at Samridhi Gold Buyers, Gaur City Centre. Call +91 99532 11815.",
+    <CashForGoldPage />, svcSchemas("Cash for Gold", "cash-for-gold", [F[1], F[2], F[3], F[4]]), { priority: "0.8" }),
+
+  R("/gold-coin-buyer-in-greater-noida-west", "Gold Coin Buyer in Greater Noida West | Samridhi Gold Buyers",
+    "Sell gold coins and bars in Greater Noida West — tested purity, live rate and instant payment at Gaur City Centre. Call +91 99532 11815.",
+    <GoldCoinBuyerPage />, svcSchemas("Gold Coin Buyer", "gold-coin-buyer-in-greater-noida-west", [["Do you buy coins without the original bill or packing?", "Yes. Loose coins and bars are accepted after a free XRF purity test."], F[4], F[9], F[0]]), { priority: "0.8" }),
+
+  R("/silver-buyer-in-greater-noida-west", "Silver Buyer in Greater Noida West | Sell Silver Jewellery & Articles — Samridhi Gold Buyers",
+    "Silver buyer in Greater Noida West for jewellery, utensils, pooja articles and coins — live silver rate, weighed in front of you, instant payment.",
+    <SilverBuyerPage />, svcSchemas("Silver Buyer", "silver-buyer-in-greater-noida-west", [["Does tarnished silver fetch less?", "No. Tarnish is only surface oxidation; the silver content is unchanged."], F[4], F[9], F[0]]), { priority: "0.8" }),
+
+  R("/diamond-buyer-in-greater-noida-west", "Diamond Buyer in Greater Noida West | Diamond Valuation — Samridhi Gold Buyers",
+    "Diamond buyer in Greater Noida West — solitaire and diamond jewellery valuation by trained valuers, gold setting paid separately, instant payment.",
+    <DiamondBuyerPage />, svcSchemas("Diamond Buyer", "diamond-buyer-in-greater-noida-west", [["Do I need a certificate to sell my diamond?", "No. A certificate helps, but uncertified diamonds can be evaluated and graded for you."], F[0], F[4], F[9]]), { priority: "0.8" }),
+
+  R("/sell-gold-near-me", "Sell Gold Near Me in Greater Noida West | Samridhi Gold Buyers, Gaur Chowk",
+    "Sell gold near you in Greater Noida West — Gaur City Centre store minutes from Gaur City, Noida Extension and Crossing Republik. Free XRF testing, instant payment.",
+    <SellGoldNearMePage />, [bc([["Home", ""], ["Sell Gold Near Me", "sell-gold-near-me"]]), faqLd([F[9], F[1], F[4], F[5]])], { priority: "0.8" }),
+
+  R("/sell-inherited-gold", "Sell Inherited Gold Jewellery in Greater Noida West | Samridhi Gold Buyers",
+    "Sell inherited gold jewellery — with or without bill or hallmark — by tested purity and weight at Gaur City Centre, Greater Noida West. Private, documented, instant payment.",
+    <SellInheritedGoldPage />, svcSchemas("Sell Inherited Gold", "sell-inherited-gold", [F[2], F[0], F[9], F[4]]), { priority: "0.8" }),
+
+  R("/best-gold-buyer-in-greater-noida-west", "Best Gold Buyer in Greater Noida West | Samridhi Gold Buyers, Gaur City Centre",
+    "How to judge the best gold buyer in Greater Noida West — XRF testing on screen, live rate, instant documented payment and no obligation, at Gaur City Centre.",
+    <BestGoldBuyerPage />, [bc([["Home", ""], ["Best Gold Buyer in Greater Noida West", "best-gold-buyer-in-greater-noida-west"]]), faqLd([F[9], F[1], F[3], F[4]]), serviceLd("Best Gold Buyer in Greater Noida West")], { priority: "0.8" }),
+
+  R("/old-gold-buyer-in-greater-noida-west", "Old Gold Buyer in Greater Noida West | Samridhi Gold Buyers",
+    "Old gold buyer in Greater Noida West — old, broken and inherited jewellery paid by tested purity and weight at the live rate, Gaur City Centre.",
+    <OldGoldBuyerPage />, [bc([["Home", ""], ["Old Gold Buyer in Greater Noida West", "old-gold-buyer-in-greater-noida-west"]]), faqLd([F[2], F[1], F[9], F[4]]), serviceLd("Old Gold Buyer in Greater Noida West")], { priority: "0.8" }),
+
+  R("/cash-for-gold-in-greater-noida-west", "Cash for Gold in Greater Noida West | Instant Payment — Samridhi Gold Buyers",
+    "Cash for gold in Greater Noida West in one visit — XRF testing, live-rate valuation and instant cash, NEFT or RTGS payment at Gaur City Centre.",
+    <CashForGoldGNWPage />, [bc([["Home", ""], ["Cash for Gold in Greater Noida West", "cash-for-gold-in-greater-noida-west"]]), faqLd([F[4], F[1], F[9], F[5]]), serviceLd("Cash for Gold in Greater Noida West")], { priority: "0.8" }),
+
+  R("/sell-gold-jewellery-in-greater-noida-west", "Sell Gold Jewellery in Greater Noida West | Samridhi Gold Buyers",
+    "Sell gold jewellery in Greater Noida West — necklaces, bangles, rings and sets valued by XRF-tested purity and live rate at Gaur City Centre.",
+    <SellGoldJewelleryGNWPage />, [bc([["Home", ""], ["Sell Gold Jewellery in Greater Noida West", "sell-gold-jewellery-in-greater-noida-west"]]), faqLd([F[1], F[2], F[3], F[4]]), serviceLd("Sell Gold Jewellery in Greater Noida West")], { priority: "0.8" }),
+
+  ...NEW_AREAS.map((a) =>
+    R("/" + a.slug, a.title, a.desc,
+      <AreaTemplate area={a.name} h1={a.h1} intro={a.intro} neighbourhoods={a.neighbourhoods}
+        reach={a.reach} extraPara={a.extra} faqs={a.faqs} faqPrefix={a.slug} />,
+      areaSchemas(a.name, a.slug, a.faqs))
+  ),
 
   // ----- blog -----
   R("/blog", "Blog | Gold Selling Tips & Guides — Samridhi Gold Buyers",

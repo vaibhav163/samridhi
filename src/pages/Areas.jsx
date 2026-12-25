@@ -1,13 +1,13 @@
 import React from "react";
 import { PHONE_D, HOURS_D, STREET } from "../config.js";
-import { AreaPage } from "../components/Layouts.jsx";
+import AreaTemplate from "./AreaTemplate.jsx";
 import { CORE_FAQS } from "../data/core.js";
 
 const F = CORE_FAQS;
 
 export function GaurCityPage() {
   return (
-    <AreaPage
+    <AreaTemplate
       area="Gaur City" faqPrefix="gaurcity"
       intro="Our store is inside Gaur City Centre itself — so if you live in Gaur City 1 or Gaur City 2, a trusted gold buyer is quite literally in your neighbourhood market. Walk in with your gold, silver or diamond jewellery, get a free XRF purity test, and walk out with instant payment."
       neighbourhoods={["Gaur City 1", "Gaur City 2", "4th Avenue", "6th Avenue", "11th Avenue", "16th Avenue", "Gaur Saundaryam", "Gaur Sportswood", "Galaxy North Avenue", "Galaxy Vega", "Aarcity Regency Park", "White Orchid Gardens"]}
@@ -24,7 +24,7 @@ export function GaurCityPage() {
 
 export function GreaterNoidaWestPage() {
   return (
-    <AreaPage
+    <AreaTemplate
       area="Greater Noida West" faqPrefix="gnw"
       intro="Greater Noida West (Noida Extension) has lakhs of families — and until recently, very few transparent options for selling gold. Samridhi Gold Buyers at Gaur Chowk serves the whole of Greater Noida West with XRF-tested, live-rate valuations and instant payment."
       neighbourhoods={["Sector 1", "Sector 2", "Sector 3", "Sector 4", "Sector 10", "Sector 12", "Sector 16", "Sector 16B", "Supertech Eco Village 1, 2 & 3", "Ajnara Homes", "Nirala Estate", "Panchsheel Greens 1 & 2", "Cherry County", "Exotica Dreamville", "Arihant Arden", "Stellar Jeevan", "Amrapali Leisure Park", "SKA Greenarch", "Spring Meadows", "Techzone 4"]}
@@ -41,7 +41,7 @@ export function GreaterNoidaWestPage() {
 
 export function NoidaExtensionPage() {
   return (
-    <AreaPage
+    <AreaTemplate
       area="Noida Extension" faqPrefix="noidext"
       intro="Noida Extension and Greater Noida West are two names for the same fast-growing area — and our Gaur City Centre store is right in the middle of it. If you searched for a gold buyer in Noida Extension, you found us: free XRF testing, live-rate valuation, instant payment."
       neighbourhoods={["Noida Extension (all sectors)", "Bisrakh", "Chipiyana Buzurg", "Shahberi side", "Eco Village societies", "Ajnara & Le Gardenia side", "Haibatpur", "Ithaira", "Roza Yakubpur", "Aimnabad", "Saini", "Khairpur Gurjar"]}
@@ -57,7 +57,7 @@ export function NoidaExtensionPage() {
 
 export function GreaterNoidaPage() {
   return (
-    <AreaPage
+    <AreaTemplate
       area="Greater Noida" faqPrefix="gnoida"
       intro="Selling gold in Greater Noida usually meant visiting a local jeweller and accepting an opaque number. Customers from across Greater Noida — Pari Chowk, Alpha, Beta, Delta and Knowledge Park — now visit our Gaur City Centre store for XRF-tested, on-screen valuation and instant payment."
       neighbourhoods={["Pari Chowk", "Alpha 1 & 2", "Beta 1 & 2", "Delta 1 & 2", "Gamma 1 & 2", "Knowledge Park 1–5", "Jagat Farm", "Kasna", "Surajpur", "Ecotech", "Omega 1 & 2", "Swarn Nagari", "Jaypee Greens", "Sector 36, 37 & P3"]}
@@ -73,7 +73,7 @@ export function GreaterNoidaPage() {
 
 export function NoidaPage() {
   return (
-    <AreaPage
+    <AreaTemplate
       area="Noida" faqPrefix="noida"
       intro="If you live in Noida's western sectors — 119, 120, 121, 122, 74–78 or around Dadri Road — our Gaur City Centre store is a short drive away, and sellers visit us for one reason: the valuation is transparent. XRF purity on screen, weight in front of you, live rate, instant payment. Many Noida customers come to us specifically to sell old gold for cash — inherited sets, old 22K jewellery and pieces bought decades ago."
       neighbourhoods={["Sector 119", "Sector 120", "Sector 121", "Sector 122", "Sector 74", "Sector 75", "Sector 76", "Sector 77", "Sector 78", "Sector 79", "Sector 62 & 63", "Sector 51 & 52", "Sector 34", "Sorkha", "Parthala Khanjarpur"]}
@@ -89,7 +89,7 @@ export function NoidaPage() {
 
 export function CrossingRepublikPage() {
   return (
-    <AreaPage
+    <AreaTemplate
       area="Crossing Republik" faqPrefix="crossing"
       intro="Crossing Republik residents reach Greater Noida West in minutes via Shahberi — which makes our Gaur City Centre store one of the closest transparent gold buyers for Crossing Republik. Free XRF testing, live-rate valuation and instant payment, 7 days a week."
       neighbourhoods={["Gaur Global Village", "Panchsheel Wellingtons", "Ajnara Gen-X", "Mahagun Mascot", "Supertech Livingston", "GH-7 Crossing Republik", "Proview Officer City", "Assotech Sandal Suites side", "Dundahera", "Shahberi"]}
@@ -105,7 +105,7 @@ export function CrossingRepublikPage() {
 
 export function GhaziabadPage() {
   return (
-    <AreaPage
+    <AreaTemplate
       area="Ghaziabad" faqPrefix="ghaziabad"
       intro="Our store is in Greater Noida West — and a growing number of Ghaziabad customers from Indirapuram, Vaishali, Vasundhara and Raj Nagar make the short trip to Gaur City Centre because the valuation here is fully transparent: XRF purity on screen, weight in front of you, live market rate, and instant payment with a proper invoice. If you are comparing gold buyers in Ghaziabad, get a free valuation here before you decide — there is no obligation to sell."
       neighbourhoods={["Indirapuram", "Vaishali", "Vasundhara", "Raj Nagar", "Raj Nagar Extension", "Kavi Nagar", "Kaushambi", "Mohan Nagar", "Crossings Republik (Ghaziabad side)", "NH-9 corridor", "Shipra Suncity side", "Ahinsa Khand", "Gyan Khand", "Shakti Khand"]}
